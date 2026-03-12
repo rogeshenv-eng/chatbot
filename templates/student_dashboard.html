@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="glass-panel p-4 mb-4 reveal page-section">
+  <h2 class="h4">Welcome, {{ student.student_name }}</h2>
+  <p class="mb-0">Roll Number: {{ student.roll_number }} | Department: {{ student.department }}</p>
+</div>
+
+<div class="row g-3 reveal page-section">
+  <div class="col-md-4"><div class="glass-panel p-3 metric-card"><h6>Semester</h6><p class="display-6 mb-0">{{ student.semester }}</p></div></div>
+  <div class="col-md-4"><div class="glass-panel p-3 metric-card"><h6>GPA</h6><p class="display-6 mb-0">{{ student.gpa }}</p></div></div>
+  <div class="col-md-4"><div class="glass-panel p-3 metric-card"><h6>Attendance</h6><p class="display-6 mb-0">{{ student.attendance }}%</p></div></div>
+</div>
+
+<div class="glass-panel p-4 mt-4 reveal page-section">
+  <h5>Courses</h5>
+  <p>{{ student.courses }}</p>
+  <h5>Academic Announcements</h5>
+  <ul>
+    {% for item in announcements %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

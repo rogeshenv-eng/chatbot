@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}HICAS College Enquiry Assistant{% endblock %}
+{% block content %}
+<section class="hero reveal page-section">
+  <div class="glass-panel p-4 p-md-5 mb-4">
+    <h1 class="display-6 fw-bold">College Enquiry Support System</h1>
+    <p class="lead mb-1">Hindusthan College of Arts and Science, Coimbatore</p>
+    <p class="text-light-emphasis mb-0">Ask about admissions, fees, facilities, placements, scholarships and more.</p>
+  </div>
+</section>
+
+<section class="reveal page-section">
+  <div class="chat-card">
+    <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+
+    <div class="suggestions px-3 pt-3">
+      <button class="btn btn-sm btn-outline-info suggest-btn">What courses are offered at HICAS?</button>
+      <button class="btn btn-sm btn-outline-info suggest-btn">What is the admission process?</button>
+      <button class="btn btn-sm btn-outline-info suggest-btn">Does HICAS provide hostel facilities?</button>
+      <button class="btn btn-sm btn-outline-info suggest-btn">What are the campus facilities?</button>
+      <button class="btn btn-sm btn-outline-info suggest-btn">How are placements at HICAS?</button>
+      {% if student %}
+      <button class="btn btn-sm btn-outline-success suggest-btn">Show my attendance</button>
+      <button class="btn btn-sm btn-outline-success suggest-btn">What is my GPA?</button>
+      <button class="btn btn-sm btn-outline-success suggest-btn">Show my courses</button>
+      {% endif %}
+    </div>
+
+    <form id="chatForm" class="chat-input-area" autocomplete="off">
+      <input type="text" id="messageInput" class="form-control" placeholder="Type your question..." required />
+      <button type="submit" class="btn btn-primary px-4">Send</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

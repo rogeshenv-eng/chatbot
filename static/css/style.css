@@ -1,0 +1,154 @@
+:root {
+  --bg: #081124;
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-strong: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-main: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --primary: #2563eb;
+}
+
+body {
+  color: var(--text-main);
+  background: radial-gradient(circle at top, #0f1f46 0%, #050910 70%);
+  min-height: 100vh;
+}
+
+#particleCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.page-section {
+  margin-bottom: 1rem;
+}
+
+.glass-nav,
+.glass-panel,
+.chat-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-card {
+  overflow: hidden;
+}
+
+.chat-window {
+  height: 420px;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.message-row {
+  display: flex;
+  margin-bottom: 0.75rem;
+}
+.message-row.user {
+  justify-content: flex-end;
+}
+.bubble {
+  max-width: 82%;
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+}
+.message-row.user .bubble {
+  background: var(--primary);
+}
+.message-row.bot .bubble {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chat-input-area {
+  border-top: 1px solid var(--glass-border);
+  padding: 0.8rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.metric-card {
+  min-height: 150px;
+  display: grid;
+  align-content: center;
+}
+
+.metric-card h6,
+.glass-panel h5,
+.glass-panel p,
+.glass-panel li,
+.glass-panel label,
+.glass-panel small {
+  color: var(--text-main);
+}
+
+.glass-panel .text-light-emphasis {
+  color: var(--text-muted) !important;
+}
+
+.app-table {
+  --bs-table-color: var(--text-main);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.08);
+  --bs-table-border-color: rgba(255, 255, 255, 0.15);
+}
+
+.app-table input.form-control,
+.app-table input.form-control-sm,
+.glass-panel .form-control {
+  background: rgba(3, 7, 18, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text-main);
+}
+
+.app-table input.form-control:focus,
+.app-table input.form-control-sm:focus,
+.glass-panel .form-control:focus {
+  background: rgba(3, 7, 18, 0.6);
+  color: #fff;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.25);
+}
+
+.app-table th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.app-table td {
+  vertical-align: middle;
+}
+
+.page-header-panel {
+  border-left: 4px solid #facc15;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (max-width: 768px) {
+  .chat-window {
+    height: 360px;
+  }
+
+  .bubble {
+    max-width: 90%;
+  }
+}

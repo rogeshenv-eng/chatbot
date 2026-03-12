@@ -1,0 +1,78 @@
+<h2 class="h4 mb-0">Admin Panel</h2>
+  <form method="POST"><input type="hidden" name="action" value="reload_embeddings" /><button class="btn btn-warning btn-sm">Reload Embeddings</button></form>
+</div>
+
+<div class="glass-panel p-3 mb-4 reveal admin-section">
+  <h5>Knowledge Base Management</h5>
+  <form method="POST" class="row g-2 mb-3">
+    <input type="hidden" name="action" value="add_kb" />
+    <div class="col-md-4"><input name="question" class="form-control" placeholder="Question" required /></div>
+    <div class="col-md-6"><input name="answer" class="form-control" placeholder="Answer" required /></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+  </form>
+  <div class="table-responsive"><table class="table table-sm align-middle app-table">
+    <tr><th>ID</th><th>Question</th><th>Answer</th><th>Actions</th></tr>
+    {% for item in kb_entries %}
+    <tr>
+      <form method="POST">
+        <td>{{ item.id }}<input type="hidden" name="id" value="{{ item.id }}" /></td>
+        <td><input name="question" value="{{ item.question }}" class="form-control form-control-sm" /></td>
+        <td><input name="answer" value="{{ item.answer }}" class="form-control form-control-sm" /></td>
+        <td class="d-flex gap-1">
+          <button name="action" value="update_kb" class="btn btn-success btn-sm">Save</button>
+          <button name="action" value="delete_kb" class="btn btn-danger btn-sm">Delete</button>
+        </td>
+      </form>
+    </tr>
+    {% endfor %}
+  </table></div>
+</div>
+
+<div class="glass-panel p-3 mb-4 reveal admin-section">
+  <h5>Student Data Management</h5>
+  <form method="POST" class="row g-2 mb-3">
+    <input type="hidden" name="action" value="add_student" />
+    <div class="col"><input name="roll_number" class="form-control" placeholder="Roll" required /></div>
+    <div class="col"><input name="student_name" class="form-control" placeholder="Name" required /></div>
+    <div class="col"><input name="department" class="form-control" placeholder="Department" required /></div>
+    <div class="col"><input name="semester" type="number" class="form-control" placeholder="Sem" required /></div>
+    <div class="col"><input name="gpa" step="0.01" class="form-control" placeholder="GPA" required /></div>
+    <div class="col"><input name="attendance" step="0.01" class="form-control" placeholder="Attendance" required /></div>
+    <div class="col"><input name="courses" class="form-control" placeholder="Courses" required /></div>
+    <div class="col"><input name="password" class="form-control" placeholder="Password" /></div>
+    <div class="col"><button class="btn btn-primary w-100">Add</button></div>
+  </form>
+  <div class="table-responsive"><table class="table table-sm align-middle app-table">
+    <tr><th>ID</th><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>GPA</th><th>Attendance</th><th>Courses</th><th>Password</th><th>Actions</th></tr>
+    {% for st in students %}
+    <tr>
+      <form method="POST">
+      <td>{{ st.id }}<input type="hidden" name="id" value="{{ st.id }}" /></td>
+      <td><input name="roll_number" value="{{ st.roll_number }}" class="form-control form-control-sm" /></td>
+      <td><input name="student_name" value="{{ st.student_name }}" class="form-control form-control-sm" /></td>
+      <td><input name="department" value="{{ st.department }}" class="form-control form-control-sm" /></td>
+      <td><input name="semester" value="{{ st.semester }}" class="form-control form-control-sm" /></td>
+      <td><input name="gpa" value="{{ st.gpa }}" class="form-control form-control-sm" /></td>
+      <td><input name="attendance" value="{{ st.attendance }}" class="form-control form-control-sm" /></td>
+      <td><input name="courses" value="{{ st.courses }}" class="form-control form-control-sm" /></td>
+      <td><input name="password" value="{{ st.password }}" class="form-control form-control-sm" /></td>
+      <td class="d-flex gap-1">
+        <button name="action" value="update_student" class="btn btn-success btn-sm">Save</button>
+        <button name="action" value="delete_student" class="btn btn-danger btn-sm">Delete</button>
+      </td>
+      </form>
+    </tr>
+    {% endfor %}
+  </table></div>
+</div>
+
+<div class="glass-panel p-3 reveal admin-section">
+  <h5>Query Logs</h5>
+  <div class="table-responsive"><table class="table table-sm app-table">
+    <tr><th>Time</th><th>Roll</th><th>Query</th><th>Response</th><th>Similarity</th></tr>
+    {% for log in logs %}
+    <tr><td>{{ log.timestamp }}</td><td>{{ log.user_roll_number or '-' }}</td><td>{{ log.user_query }}</td><td>{{ log.bot_response }}</td><td>{{ log.similarity_score }}</td></tr>
+    {% endfor %}
+  </table></div>
+</div>
+{% endblock %}
